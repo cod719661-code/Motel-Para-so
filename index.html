@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motel Paraíso - Descanso y Privacidad</title>
+    <style>
+        /* CSS3 - Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header y navegación */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        /* Efectos del menú */
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ff6b6b;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero section */
+        .hero {
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: #ff6b6b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sección de habitaciones */
+        .rooms {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: #ff6b6b;
+            bottom: 0;
+            left: 25%;
+        }
+        
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .room-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .room-card:hover .room-img img {
+            transform: scale(1.1);
+        }
+        
+        .room-info {
+            padding: 20px;
+        }
+        
+        .room-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .room-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .room-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        /* Sección de tarifas */
+        .pricing {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-table th, .pricing-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .pricing-table th {
+            background-color: #ff6b6b;
+            color: white;
+            font-weight: normal;
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .pricing-table tr:hover {
+            background-color: #e9e9e9;
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        /* Sección de servicios */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+        
+        .service-card:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-10px);
+        }
+        
+        .service-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+        }
+        
+        .service-card:hover i {
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #ff6b6b;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .room-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header con menú -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#habitaciones">Habitaciones</a></li>
+                <li><a href="#tarifas">Tarifas</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <div class="hero">
+            <h1>Motel Paraíso</h1>
+            <p>El lugar perfecto para el descanso, la intimidad y el placer. Disfruta de nuestras exclusivas habitaciones temáticas con jacuzzi y servicios premium.</p>
+            <a href="#habitaciones" class="btn">Ver Habitaciones</a>
+        </div>
+    </header>
+    
+    <!-- Sección de habitaciones -->
+    <section id="habitaciones" class="rooms">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Habitaciones</h2>
+            </div>
+            
+            <div class="room-grid">
+                <!-- Habitación 1 -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Habitación Romántica">
+                    </div>
+                    <div class="room-info">
+                        <h3>Suite Romántica</h3>
+                        <p>Amplia suite con jacuzzi para dos, cama king size, iluminación ambiental y decoración elegante.</p>
+                        <p class="room-price">$1,500 MXN / noche</p>
+                    </div>
+                </div>
+                
+                <!-- Habitación 2 -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1566669437685-5d13b12b1d1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Habitación Fantasía">
+                    </div>
+                    <div class="room-info">
+                        <h3>Suite Fantasía</h3>
+                        <p>Habitación temática con espejos, jacuzzi con luces LED, cama redonda y sistema de sonido envolvente.</p>
+                        <p class="room-price">$1,800 MXN / noche</p>
+                    </div>
+                </div>
+                
+                <!-- Habitación 3 -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1566669437684-c12b57c5a8b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Habitación Premium">
+                    </div>
+                    <div class="room-info">
+                        <h3>Suite Premium</h3>
+                        <p>Nuestra suite más exclusiva con jacuzzi doble, sauna privado, barra de bebidas y terraza privada.</p>
+                        <p class="room-price">$2,500 MXN / noche</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de tarifas -->
+    <section id="tarifas" class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Tarifas</h2>
+                <p>Consulta nuestras tarifas especiales por tiempo y días de la semana</p>
+            </div>
+            
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Habitación</th>
+                        <th>4 Horas</th>
+                        <th>6 Horas</th>
+                        <th>12 Horas</th>
+                        <th>Noche Completa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Suite Romántica</td>
+                        <td>$600 MXN</td>
+                        <td>$800 MXN</td>
+                        <td>$1,000 MXN</td>
+                        <td class="highlight">$1,500 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Suite Fantasía</td>
+                        <td>$700 MXN</td>
+                        <td>$950 MXN</td>
+                        <td>$1,200 MXN</td>
+                        <td class="highlight">$1,800 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Suite Premium</td>
+                        <td>$900 MXN</td>
+                        <td>$1,200 MXN</td>
+                        <td>$1,600 MXN</td>
+                        <td class="highlight">$2,500 MXN</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <p>* Tarifas sujetas a disponibilidad. Impuestos no incluidos.</p>
+                <p>* Promociones especiales los días martes y miércoles (20% de descuento).</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servicios Adicionales</h2>
+                <p>Disfruta de nuestros exclusivos servicios para hacer tu estancia más placentera</p>
+            </div>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    <h3>Barra de Bebidas</h3>
+                    <p>Selección de vinos, champagnes y licores premium disponibles en tu habitación.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Servicio a Cuarto</h3>
+                    <p>Deliciosos platillos de nuestro menú gourmet disponibles las 24 horas.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Masajes</h3>
+                    <p>Relajantes masajes para parejas en la privacidad de tu suite.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Estacionamiento Privado</h3>
+                    <p>Garage techado con entrada directa a las habitaciones para mayor discreción.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Paquetes Especiales</h3>
+                    <p>Celebra ocasiones especiales con nuestros paquetes románticos.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Check-out Flexible</h3>
+                    <p>Posibilidad de extender tu estancia sin costo adicional (sujeto a disponibilidad).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Privacidad 123, Ciudad</p>
+                    <p><i class="fas fa-phone"></i> (55) 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@motelparaiso.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lunes a Domingo</p>
+                    <p>24 horas</p>
+                    <p>Check-in: 3:00 PM</p>
+                    <p>Check-out: 1:00 PM</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Motel Paraíso. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
